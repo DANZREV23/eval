@@ -1,9 +1,9 @@
 <?php
 ob_start();
 session_start();
-require './config/db.php';
-require './classes/SystemController.php';
-require './classes/SystemLogger.php';
+require __DIR__ . '/config/db.php';
+require __DIR__ . '/classes/SystemController.php';
+require __DIR__ . '/classes/SystemLogger.php';
 
 // Initialize the controller
 $app = new SystemController($conn);
@@ -373,18 +373,23 @@ function resolveComponentFile($tabKey) {
     ];
 
     $targetFile = $componentMap[$tabKey] ?? $componentMap['home'];
+    $componentDirectory = __DIR__ . DIRECTORY_SEPARATOR . 'components';
+    $resolvedTargetFile = __DIR__ . DIRECTORY_SEPARATOR . str_replace(
+        '/',
+        DIRECTORY_SEPARATOR,
+        $targetFile
+    );
 
-    if (file_exists($targetFile)) {
-        return $targetFile;
+    if (is_file($resolvedTargetFile)) {
+        return $resolvedTargetFile;
     }
 
     // Case-insensitive fallback lookup for Linux server filesystems
-    $dir = 'components/';
-    if (is_dir($dir)) {
-        $targetName = strtolower(basename($targetFile));
-        foreach (scandir($dir) as $f) {
+    if (is_dir($componentDirectory)) {
+        $targetName = strtolower(basename($resolvedTargetFile));
+        foreach (scandir($componentDirectory) as $f) {
             if (strtolower($f) === $targetName) {
-                return $dir . $f;
+                return $componentDirectory . DIRECTORY_SEPARATOR . $f;
             }
         }
     }
@@ -733,7 +738,7 @@ if (isset($_GET['ajax_render']) && $_GET['ajax_render'] === '1') {
         </main>
     </div>
     
-    <?php include 'components/Footer.php'; ?>
+    <?php include __DIR__ . '/footer.php'; ?>
 
     <script src="assets/js/dashboard-engine.js"></script>
 </body>
