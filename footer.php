@@ -8,7 +8,7 @@
             </span>
             <span class="hidden sm:inline text-slate-200">|</span>
             <p class="font-medium text-[11px]">
-                &copy; <?= date('Y') ?> AoV Evaluation - Automated Tracking. All rights reserved.
+                &copy; <?= date('Y') ?> ESPC EVALUATION SYSTEM - Automated Tracking. All rights reserved.
             </p>
         </div>
 
@@ -22,14 +22,14 @@
                 DB Synced
             </div>
 
-            <div class="flex items-center gap-1 bg-slate-100 text-slate-500 border border-slate-200 rounded-lg px-2 py-1">
+            <!-- <div class="flex items-center gap-1 bg-slate-100 text-slate-500 border border-slate-200 rounded-lg px-2 py-1">
                 v1.0.0-test-build
-            </div>
+            </div> -->
         </div>
 
     </div>
 
-    <div class="max-w-7xl mx-auto mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center text-[10px] font-medium text-slate-400 gap-2">
+    <!-- <div class="max-w-7xl mx-auto mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center text-[10px] font-medium text-slate-400 gap-2">
         <p class="text-center sm:text-left leading-relaxed">
             Security Warning: This application handles protected human resource evaluations. Unauthorized data extraction protocols are strictly logged.
         </p>
@@ -37,7 +37,7 @@
             <a href="#" class="hover:text-indigo-600 transition-colors">Privacy Policy</a>
             <a href="#" class="hover:text-indigo-600 transition-colors">System Support</a>
         </div>
-    </div>
+    </div> -->
 </footer>
 <script>
     $(document).ready(function() {

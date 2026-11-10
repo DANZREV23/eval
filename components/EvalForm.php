@@ -681,8 +681,8 @@ $checkHrEvaluationExists = $app->checkHrEvaluationExists($conn, $selectedAgentId
             <input type="hidden" id="emailClientId" name="client_id">
 
             <div>
-                <label class="block text-[10px] font-bold uppercase text-slate-400 tracking-wider mb-2">Subject Target Employee</label>
-                <input type="text" id="emailAgentName" readonly class="w-full border border-[#e2e4e9] p-3 bg-[#f0f2f5] text-[#565d6d] rounded-xl font-semibold">
+                <label class="block text-[10px] font-bold uppercase text-slate-400 tracking-wider mb-2">Email Subject:</label>
+                <input type="text" id="emailAgentName" class="w-full border border-[#e2e4e9] p-3 bg-[#f0f2f5] text-[#565d6d] rounded-xl font-semibold">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-1 gap-4">
                 <div>
