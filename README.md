@@ -230,9 +230,32 @@ aov_evaluation
 
 Use `utf8mb4` as the database and table character set.
 
-Important: this repository does not currently include a complete SQL schema or seed database file. Restore a compatible existing database backup for `aov_evaluation`, or have the database administrator provide one. The application expects tables used by `SystemController.php`, including user, evaluation, attendance, client-mapping, notification, question, task, and system-log data.
+The repository includes [aov_evaluation_startup_dump.sql](aov_evaluation_startup_dump.sql), a complete database snapshot containing both schema and existing records. It creates/uses the `aov_evaluation` database and includes database routines, triggers, and events. Follow the import steps below to install it.
 
 Do not create the database name as `test` or another name without updating `config/db.php`.
+
+#### Import the dump with phpMyAdmin
+
+1. In phpMyAdmin, create and select the `aov_evaluation` database. Use `utf8mb4` if prompted.
+2. Open the **Import** tab.
+3. Choose `aov_evaluation_startup_dump.sql` from the project directory.
+4. Keep the format set to **SQL**, then click **Import** or **Go**.
+5. Confirm the import completes and the expected tables appear in the database.
+
+The dump includes a `CREATE DATABASE` and `USE` statement, so it can also create/select the database when imported with a MySQL account that has permission to create databases. Creating and selecting the database first in phpMyAdmin is the clearer option.
+
+#### Import the dump with the MySQL command-line client (Windows)
+
+Open **Command Prompt** and run the following from the project directory (adjust the XAMPP path if yours differs):
+
+```bat
+cd /d C:\aovxampp\htdocs\eval
+C:\aovxampp\mysql\bin\mysql.exe --host=localhost --user=root < aov_evaluation_startup_dump.sql
+```
+
+For a MySQL account with a password, add `--password` to the `mysql.exe` command and enter it when prompted. Avoid putting the password directly in the command.
+
+This is a full snapshot, not an empty schema or anonymized sample database. Import it into a new or empty `aov_evaluation` database. Back up any existing database before importing; importing over existing tables or records can fail because of duplicate data.
 
 ### 4. Configure the Database
 
